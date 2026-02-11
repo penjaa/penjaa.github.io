@@ -1,0 +1,649 @@
+@import url("https://fonts.googleapis.com/css2?family=Righteous&family=Roboto+Condensed:wght@400;700&display=swap");
+
+* {
+  font-family: "Roboto Condensed", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #f8f8f8;
+}
+
+header {
+  background-color: #1a1a1a;
+  border-bottom: 3px solid #c41e3a;
+}
+
+h1 {
+  font-family: "Righteous", sans-serif;
+  text-align: center;
+  color: #f8f8f8;
+  background-color: #9e2b2b;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 3.2em;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin: 15px 0;
+}
+
+nav {
+  padding: 15px 0;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 0;
+}
+
+a {
+  color: #f8f8f8;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1em;
+  padding: 8px 15px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+a:hover {
+  color: #c41e3a;
+  border-bottom: 2px solid #c41e3a;
+}
+
+main {
+  min-height: calc(100vh - 300px);
+  padding: 40px 20px;
+}
+
+h2 {
+  font-size: 1.5em;
+  color: #c41e3a;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+.producto {
+  background-color: #1a1a1a;
+  border: 2px solid #c41e3a;
+  border-radius: 8px;
+  padding: 15px;
+  max-width: 250px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(196, 30, 58, 0.2);
+}
+
+.producto:hover {
+  transform: translateY(-5px);
+  border-color: #f8f8f8;
+  box-shadow: 0 8px 20px rgba(196, 30, 58, 0.4);
+}
+
+.producto img {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.producto p {
+  color: #c41e3a;
+  font-weight: 600;
+  font-size: 1.2em;
+  margin: 10px 0;
+}
+
+button {
+  background-color: #c41e3a;
+  color: #f8f8f8;
+  border: 2px solid #c41e3a;
+  padding: 12px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+button:hover {
+  background-color: transparent;
+  color: #c41e3a;
+  transform: scale(1.05);
+  box-shadow: inset 0 0 10px rgba(196, 30, 58, 0.3);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.lista-productos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+}
+
+footer {
+  background-color: #1a1a1a;
+  border-top: 3px solid #c41e3a;
+  text-align: center;
+  padding: 20px;
+  color: #999;
+  font-size: 0.9em;
+}
+
+.seccion-heroes {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  border: 2px solid #c41e3a;
+  border-radius: 10px;
+  margin-bottom: 40px;
+  box-shadow: 0 8px 25px rgba(196, 30, 58, 0.15);
+}
+
+.seccion-heroes h2 {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+}
+
+.seccion-heroes p {
+  font-size: 1.1em;
+  color: #ccc;
+  font-weight: 400;
+}
+
+.producto h3 {
+  font-size: 1.2em;
+  color: #f8f8f8;
+  margin: 10px 0;
+  font-weight: 700;
+  min-height: 40px;
+}
+
+.producto .descripcion {
+  color: #999;
+  font-size: 0.9em;
+  margin: 10px 0;
+  font-weight: 400;
+  min-height: 30px;
+}
+
+.producto .precio {
+  color: #c41e3a !important;
+  font-weight: 700;
+  font-size: 1.3em;
+  margin: 10px 0;
+}
+
+/* Estilos del Modal de Detalles */
+.modal-detalles {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-contenido {
+  background-color: #1a1a1a;
+  padding: 0;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 2px solid #c41e3a;
+  position: relative;
+}
+
+.cerrar-modal {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #f8f8f8;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.3s ease;
+}
+
+.cerrar-modal:hover {
+  color: #c41e3a;
+}
+
+.modal-cuerpo {
+  display: flex;
+  gap: 30px;
+  padding: 40px;
+}
+
+.modal-imagen {
+  flex: 0 0 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-imagen img {
+  width: 100%;
+  border-radius: 8px;
+  border: 2px solid #c41e3a;
+}
+
+.modal-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.migas {
+  display: none;
+}
+
+.migas a {
+  color: #c41e3a;
+  text-decoration: none;
+  font-size: 0.9em;
+  padding: 0;
+  border: none;
+  text-transform: none;
+}
+
+.migas a:hover {
+  text-decoration: underline;
+  border: none;
+}
+
+#nombreProducto {
+  font-size: 1.5em;
+  color: #f8f8f8;
+  margin: 0;
+}
+
+.precio-modal {
+  font-size: 1.3em;
+  color: #c41e3a;
+  font-weight: 700;
+  margin: 0;
+}
+
+.enlace-detalles {
+  color: #c41e3a;
+  text-decoration: underline;
+  font-size: 0.9em;
+  padding: 0;
+  border: none;
+}
+
+.enlace-detalles:hover {
+  border: none;
+}
+
+/* Estilos del formulario modal simplificado */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-grupo label {
+  color: #f8f8f8;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+.form-grupo select,
+.form-grupo input {
+  padding: 8px;
+  background-color: #0a0a0a;
+  color: #f8f8f8;
+  border: 1px solid #666;
+  border-radius: 5px;
+  font-size: 1em;
+  font-family: "Roboto Condensed", sans-serif;
+}
+
+.form-grupo select:focus,
+.form-grupo input:focus {
+  outline: none;
+  border-color: #c41e3a;
+}
+
+.seccion-color,
+.seccion-talla,
+.seccion-cantidad {
+  display: none;
+}
+
+.seccion-color label,
+.seccion-talla label,
+.seccion-cantidad label {
+  color: #f8f8f8;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+.opciones-color {
+  display: none;
+}
+
+.color-opcion {
+  display: none;
+}
+
+.color-opcion:hover {
+  border-color: #f8f8f8;
+}
+
+.color-opcion.activo {
+  border-color: #f8f8f8;
+  box-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+}
+
+.opciones-talla {
+  display: none;
+}
+
+.talla-opcion {
+  display: none;
+}
+
+.talla-opcion:hover {
+  border-color: #c41e3a;
+  color: #c41e3a;
+}
+
+.talla-opcion.activo {
+  background-color: #c41e3a;
+  border-color: #c41e3a;
+  color: #f8f8f8;
+}
+
+.controles-cantidad {
+  display: none;
+}
+
+.btn-cantidad {
+  display: none;
+}
+
+.btn-cantidad:hover {
+  border-color: #c41e3a;
+  color: #c41e3a;
+}
+
+#cantidadInput {
+  width: 80px;
+  padding: 8px;
+  border: 2px solid #666;
+  background-color: #0a0a0a;
+  color: #f8f8f8;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+#cantidadInput:focus {
+  outline: none;
+  border-color: #c41e3a;
+}
+
+.btn-agregar-carrito {
+  background-color: #c41e3a;
+  color: #f8f8f8;
+  border: 2px solid #c41e3a;
+  padding: 12px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-agregar-carrito:hover {
+  background-color: transparent;
+  color: #c41e3a;
+}
+
+.btn-ver-detalles {
+  background-color: #c41e3a;
+  color: #f8f8f8;
+  border: 2px solid #c41e3a;
+  padding: 12px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.btn-ver-detalles:hover {
+  background-color: transparent;
+  color: #c41e3a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-cuerpo {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .modal-imagen {
+    flex: 0 0 auto;
+  }
+
+  #nombreProducto {
+    font-size: 1.5em;
+  }
+
+  .precio-modal {
+    font-size: 1.5em;
+  }
+}
+
+/* Estilos botón carrito */
+
+.btn-carrito {
+  background-color: #c41e3a;
+  color: #f8f8f8;
+  border: 2px solid #c41e3a;
+  padding: 12px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.btn-carrito:hover {
+  background-color: transparent;
+  color: #c41e3a;
+}
+
+/* Estilos Contacto */
+
+.contacto {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contacto h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.5em;
+}
+
+.contacto-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.formulario {
+  background-color: #1a1a1a;
+  border: 2px solid #c41e3a;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.form-campo {
+  margin-bottom: 20px;
+}
+
+.form-campo label {
+  display: block;
+  color: #f8f8f8;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-campo input,
+.form-campo textarea {
+  width: 100%;
+  padding: 10px;
+  background-color: #0a0a0a;
+  color: #f8f8f8;
+  border: 1px solid #333;
+  border-radius: 5px;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 1em;
+}
+
+.form-campo input:focus,
+.form-campo textarea:focus {
+  outline: none;
+  border-color: #c41e3a;
+}
+
+.form-campo textarea {
+  resize: vertical;
+}
+
+.formulario button {
+  background-color: #c41e3a;
+  color: #f8f8f8;
+  border: 2px solid #c41e3a;
+  padding: 12px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.formulario button:hover {
+  background-color: transparent;
+  color: #c41e3a;
+}
+
+.contacto-info {
+  background-color: #1a1a1a;
+  border: 2px solid #c41e3a;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.contacto-info h3 {
+  color: #f8f8f8;
+  margin-bottom: 25px;
+  font-size: 1.5em;
+}
+
+.info-item {
+  margin-bottom: 20px;
+}
+
+.info-item strong {
+  color: #c41e3a;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.info-item p {
+  color: #ccc;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.info-item p a {
+  color: #ccc;
+  text-decoration: none;
+  text-transform: none;
+  font-size: 1em;
+  padding: 0;
+  border: none;
+  transition: color 0.3s ease;
+}
+
+.info-item p a:hover {
+  color: #c41e3a;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .contacto-wrapper {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contacto h2 {
+    font-size: 2em;
+  }
+}
+
+/* MARCA DE AGUA INSTAGRAM */
+.instagram-marca {
+  color: #c41e3a;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+.marca-agua {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 1.5em;
+  color: rgba(196, 30, 58, 0.3);
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 100;
+}
